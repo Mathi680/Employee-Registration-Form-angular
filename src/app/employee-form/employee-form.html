@@ -1,0 +1,126 @@
+<h2>Employee Registration Form</h2>
+<form #empForm="ngForm">
+
+<label for="name">Name:</label>
+<br>
+<input
+  id="name"
+  type="text"
+  [(ngModel)]="name"
+  name="name">
+<br><br>
+
+<label for="email">Email:</label>
+<br>
+
+<input
+  id="email"
+  type="email"
+  [(ngModel)]="email"
+  name="email"
+  #emailRef="ngModel"
+  required
+  email>
+
+<br>
+
+<div *ngIf="emailRef.invalid && emailRef.touched" style="color:red;">
+  Please enter a valid email address.
+</div>
+
+<br>
+
+<label for="phone">Phone:</label>
+<br>
+
+<input
+  id="phone"
+  type="text"
+  [(ngModel)]="phone"
+  name="phone"
+  #phoneRef="ngModel"
+  required
+  pattern="[0-9]{10}">
+
+<br>
+
+<div *ngIf="phoneRef.invalid && phoneRef.touched" style="color:red;">
+  Please enter a valid 10-digit phone number.
+</div>
+
+<br>
+
+<label for="department">Department:</label>
+<br>
+
+<select
+  id="department"
+  [(ngModel)]="department"
+  name="department"
+  #deptRef="ngModel"
+  required>
+
+  <option value="">Select Department</option>
+  <option value="CSE">CSE</option>
+  <option value="AI&ML">AI&ML</option>
+  <option value="ECE">ECE</option>
+  <option value="EEE">EEE</option>
+  <option value="Mechanical">Mechanical</option>
+  <option value="Civil">Civil</option>
+  <option value="IT">IT</option>
+
+</select>
+
+<br>
+
+<div *ngIf="deptRef.invalid && deptRef.touched" style="color:red;">
+  Please select a department.
+</div>
+
+<br>
+
+<label for="salary">Salary:</label>
+<br>
+<input
+  id="salary"
+  type="number"
+  [(ngModel)]="salary"
+  name="salary">
+<br><br>
+
+<button
+type="button"
+(click)="submitData()"
+[disabled]="empForm.invalid">
+Submit
+</button>
+
+</form>
+
+<hr>
+
+<h2>Employee List</h2>
+
+<table border="1">
+
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Phone</th>
+      <th>Department</th>
+      <th>Salary</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let emp of employees">
+      <td>{{ emp.name }}</td>
+      <td>{{ emp.email }}</td>
+      <td>{{ emp.phone }}</td>
+      <td>{{ emp.department }}</td>
+      <td>{{ emp.salary }}</td>
+    </tr>
+  </tbody>
+
+</table>
